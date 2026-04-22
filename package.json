@@ -1,6 +1,25 @@
 {
   "name": "sybits",
+  "version": "1.0.0",
   "description": "Simple and type-safe bitfield utility for JavaScript and TypeScript",
+  "keywords": [
+    "bitfields"
+  ],
+  "homepage": "https://github.com/jvopinho/sybits#readme",
+  "bugs": {
+    "url": "https://github.com/jvopinho/sybits/issues"
+  },
+  "repository": {
+    "url": "git+https://github.com/jvopinho/sybits.git"
+  },
+  "license": "MIT",
+  "author": "jvopinho <jvopinho@sypos.com.br>",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "directories": {
+    "test": "test"
+  },
   "scripts": {
     "test": "vitest test/",
     "build": "tsc -p tsconfig.json"
