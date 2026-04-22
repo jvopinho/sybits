@@ -1,0 +1,8 @@
+node_modules/
+src/
+test/
+.vscode/
+.git/
+.gitignore
+yarn.lock
+eslint.config.*
