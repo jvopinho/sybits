@@ -1,6 +1,6 @@
 type UnicBit<Flags extends string = string> = bigint | Flags | Flags[] | Bitfield<Flags>
 
-type Bit<Flags extends string = string> = UnicBit<Flags> | Array<UnicBit<Flags>>
+export type Bit<Flags extends string = string> = UnicBit<Flags> | Array<UnicBit<Flags>>
 
 type FlagsRecord<Flags extends string = string> = { [key in Flags]: bigint }
 

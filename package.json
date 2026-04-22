@@ -1,6 +1,6 @@
 {
   "name": "sybits",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Simple and type-safe bitfield utility for JavaScript and TypeScript",
   "keywords": [
     "bitfields"

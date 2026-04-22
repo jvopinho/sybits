@@ -63,14 +63,16 @@ const Permissions = createBitfield([
 ### Advanced
 
 ```ts
-const Permissions = createBitfield({
-  flags: {
-    READ: 1n << 0n,
-    WRITE: 1n << 1n,
-    DELETE: 1n << 2n
-  },
-  defaultBits: 1n
-});
+const PermissionsBits = {
+  READ: 1n << 0n,
+  WRITE: 1n << 1n,
+  DELETE: 1n << 2n
+}
+const Permissions = createBitfield(
+  PermissionsBits,
+  // Default Bits ( READ and WRITE )
+  PermissionsBits.READ | PermissionsBits.WRITE
+);
 ```
 
 ---

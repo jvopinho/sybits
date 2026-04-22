@@ -1,21 +1,25 @@
 import { describe, it, expect } from 'vitest'
+
 import { createBitfield } from '../src'
 
 const Permissions = createBitfield({
   READ: 1n << 0n,
   WRITE: 1n << 1n,
-  DELETE: 1n << 2n
+  DELETE: 1n << 2n,
 })
+
 type Permissions = InstanceType<typeof Permissions>
 
 describe('Bitfield', () => {
   it('should initialize empty by default', () => {
     const bf = new Permissions()
+
     expect(bf.bits).toBe(0n)
   })
 
   it('should initialize with flags', () => {
     const bf = new Permissions('READ', 'WRITE')
+
     expect(bf.has('READ')).toBe(true)
     expect(bf.has('WRITE')).toBe(true)
     expect(bf.has('DELETE')).toBe(false)
@@ -23,6 +27,7 @@ describe('Bitfield', () => {
 
   it('should add flags', () => {
     const bf = new Permissions()
+
     bf.add('READ')
 
     expect(bf.has('READ')).toBe(true)
@@ -30,6 +35,7 @@ describe('Bitfield', () => {
 
   it('should remove flags', () => {
     const bf = new Permissions('READ', 'WRITE')
+
     bf.remove('READ')
 
     expect(bf.has('READ')).toBe(false)
@@ -38,6 +44,7 @@ describe('Bitfield', () => {
 
   it('should toggle using add/remove combo', () => {
     const bf = new Permissions('READ')
+
     bf.add('WRITE').remove('READ')
 
     expect(bf.has('WRITE')).toBe(true)
@@ -46,11 +53,13 @@ describe('Bitfield', () => {
 
   it('should resolve bigint input', () => {
     const bf = new Permissions(1n)
+
     expect(bf.has('READ')).toBe(true)
   })
 
   it('should resolve array input', () => {
     const bf = new Permissions(['READ', 'WRITE'])
+
     expect(bf.has('READ')).toBe(true)
     expect(bf.has('WRITE')).toBe(true)
   })
@@ -68,7 +77,7 @@ describe('Bitfield', () => {
     expect(bf.serialize()).toEqual({
       READ: true,
       WRITE: false,
-      DELETE: false
+      DELETE: false,
     })
   })
 
@@ -116,9 +125,9 @@ describe('Bitfield', () => {
     const all = Permissions.ALL
 
     expect(all).toBe(
-      Permissions.Flags.READ |
-      Permissions.Flags.WRITE |
-      Permissions.Flags.DELETE
+      Permissions.Flags.READ
+      | Permissions.Flags.WRITE
+      | Permissions.Flags.DELETE,
     )
   })
 
@@ -145,10 +154,10 @@ describe('Bitfield', () => {
       1n,
       Permissions.Flags.WRITE,
       new Permissions('READ', 'WRITE'),
-      [new Permissions('DELETE'), 'READ']
+      [new Permissions('DELETE'), 'READ'],
     ]
 
-    for (const input of inputs) {
+    for(const input of inputs) {
       const bf = new Permissions(input as any)
 
       const resolved = Permissions.resolve(input as any)
@@ -165,11 +174,12 @@ describe('Bitfield', () => {
       [['READ'], ['WRITE'], ['DELETE']],
       [Permissions.Flags.READ, Permissions.Flags.WRITE, Permissions.Flags.DELETE],
       [new Permissions('READ'), new Permissions('WRITE'), 'DELETE'],
-      [[[['READ']]], 'WRITE', [['DELETE']]]
+      [[[['READ']]], 'WRITE', [['DELETE']]],
     ]
 
-    for (const variation of variations) {
+    for(const variation of variations) {
       const bf = new Permissions(variation as any)
+
       expect(bf.bits).toBe(expected)
     }
   })
